@@ -1,6 +1,7 @@
 """Shared catalog-loading helpers used by validate.py, build_readme.py, check_links.py, build_xp_catalog.py."""
 import pathlib
 import sys
+
 import yaml
 
 REPO_ROOT = pathlib.Path(__file__).resolve().parent.parent

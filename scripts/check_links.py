@@ -9,7 +9,6 @@ tracking GitHub Issue for a human to review and fix.
 import sys
 
 import requests
-
 from _catalog import load_entries
 
 TIMEOUT = 15

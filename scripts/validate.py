@@ -4,7 +4,6 @@
 import sys
 
 import jsonschema
-
 from _catalog import DATA_DIR, SCHEMA_PATH, load_entries
 
 
