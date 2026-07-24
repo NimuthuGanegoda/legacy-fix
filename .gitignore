@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.venv/
+*.egg-info/
+
+# runtime hand-off file written by diagnose.vbs, read by fix.bat
+windows/xp-legacy/selected_fix.dat

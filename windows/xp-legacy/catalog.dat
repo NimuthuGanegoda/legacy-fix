@@ -1,0 +1,50 @@
+[ENTRY]
+id=7zip-465
+name=7-Zip 4.65
+category=software
+homepage_url=https://www.7-zip.org/
+download_url=https://www.7-zip.org/a/7z465.exe
+[ISSUE]
+symptom=Installer or program reports a missing MSVCR100.dll error
+fix_type=install-dependency
+dependency_name=Microsoft Visual C++ 2010 Redistributable (x86)
+download_url=https://www.microsoft.com/en-us/download/details.aspx?id=5555
+install_args=/q /norestart
+[ISSUE]
+symptom=Right-click context menu entries missing after install on Windows XP
+fix_type=set-compat-flag
+layer_value=WINXPSP3
+[/ENTRY]
+[ENTRY]
+id=realtek-hda-legacy
+name=Realtek High Definition Audio Driver (legacy XP/Win7 build)
+category=driver
+homepage_url=https://www.realtek.com/en/component/zoo/category/pc-audio-codecs-high-definition-audio-codecs-software
+download_url=https://www.realtek.com/en/component/zoo/category/pc-audio-codecs-high-definition-audio-codecs-software
+[ISSUE]
+symptom=Driver install fails with a signature/signing error
+fix_type=reinstall-driver
+notes=Vendor-signed driver whose signing certificate has since expired. Microsoft's documented workaround for legacy, vendor-signed drivers is to temporarily enable Windows test-signing/driver-signature enforcement override, install, then re-enable enforcement. This does not disable enforcement permanently and only applies to a driver that was legitimately signed by its original vendor.
+test_signing_required=True
+[ISSUE]
+symptom=No sound output devices found after driver install
+fix_type=refetch-installer
+verify_checksum=False
+[/ENTRY]
+[ENTRY]
+id=vlc-2.2.8
+name=VLC Media Player 2.2.8
+category=software
+homepage_url=https://www.videolan.org/vlc/
+download_url=https://get.videolan.org/vlc/2.2.8/win32/vlc-2.2.8-win32.exe
+[ISSUE]
+symptom=Crashes on startup with a DirectX-related error
+fix_type=install-dependency
+dependency_name=DirectX End-User Runtime
+download_url=https://www.microsoft.com/en-us/download/details.aspx?id=35
+install_args=/Q
+[ISSUE]
+symptom=Installer won't run — a newer, unsupported VLC is already installed on this XP machine
+fix_type=use-alternative
+alternative_id=7zip-465
+[/ENTRY]

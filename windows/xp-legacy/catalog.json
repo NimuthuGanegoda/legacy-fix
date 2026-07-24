@@ -1,0 +1,103 @@
+{
+  "7zip-465": {
+    "category": "software",
+    "description": "Last 7-Zip build with an official installer still linked from the project's own download-history page; commonly used on Windows XP-era machines.\n",
+    "download_url": "https://www.7-zip.org/a/7z465.exe",
+    "homepage_url": "https://www.7-zip.org/",
+    "id": "7zip-465",
+    "known_issues": [
+      {
+        "fix_detail": {
+          "dependency_name": "Microsoft Visual C++ 2010 Redistributable (x86)",
+          "download_url": "https://www.microsoft.com/en-us/download/details.aspx?id=5555",
+          "install_args": "/q /norestart"
+        },
+        "fix_type": "install-dependency",
+        "symptom": "Installer or program reports a missing MSVCR100.dll error"
+      },
+      {
+        "fix_detail": {
+          "layer_value": "WINXPSP3"
+        },
+        "fix_type": "set-compat-flag",
+        "symptom": "Right-click context menu entries missing after install on Windows XP"
+      }
+    ],
+    "last_verified": "2026-07-24",
+    "legal_basis": "open-source",
+    "license_note": "7-Zip is GNU LGPL-licensed open-source software. Old builds remain linked from the official 7-zip.org download-history page, so this is a direct official download, not a mirror.\n",
+    "name": "7-Zip 4.65",
+    "os_support": [
+      "winxp",
+      "win7"
+    ],
+    "publisher": "Igor Pavlov"
+  },
+  "realtek-hda-legacy": {
+    "category": "driver",
+    "description": "Vendor-published legacy audio driver package for boards that shipped with Windows XP/7-era Realtek HD Audio codecs.\n",
+    "download_url": "https://www.realtek.com/en/component/zoo/category/pc-audio-codecs-high-definition-audio-codecs-software",
+    "homepage_url": "https://www.realtek.com/en/component/zoo/category/pc-audio-codecs-high-definition-audio-codecs-software",
+    "id": "realtek-hda-legacy",
+    "known_issues": [
+      {
+        "fix_detail": {
+          "notes": "Vendor-signed driver whose signing certificate has since expired. Microsoft's documented workaround for legacy, vendor-signed drivers is to temporarily enable Windows test-signing/driver-signature enforcement override, install, then re-enable enforcement. This does not disable enforcement permanently and only applies to a driver that was legitimately signed by its original vendor.\n",
+          "test_signing_required": true
+        },
+        "fix_type": "reinstall-driver",
+        "symptom": "Driver install fails with a signature/signing error"
+      },
+      {
+        "fix_detail": {
+          "verify_checksum": false
+        },
+        "fix_type": "refetch-installer",
+        "symptom": "No sound output devices found after driver install"
+      }
+    ],
+    "last_verified": "2026-07-24",
+    "legal_basis": "vendor-discontinued-free-release",
+    "license_note": "Realtek publishes these legacy driver packages directly and free of charge on its own component/software download pages for out-of-support codec generations.\n",
+    "name": "Realtek High Definition Audio Driver (legacy XP/Win7 build)",
+    "os_support": [
+      "winxp",
+      "win7"
+    ],
+    "publisher": "Realtek Semiconductor Corp."
+  },
+  "vlc-2.2.8": {
+    "category": "software",
+    "description": "Last VLC release series that supports Windows XP; official installers remain published on VideoLAN's own download server.\n",
+    "download_url": "https://get.videolan.org/vlc/2.2.8/win32/vlc-2.2.8-win32.exe",
+    "homepage_url": "https://www.videolan.org/vlc/",
+    "id": "vlc-2.2.8",
+    "known_issues": [
+      {
+        "fix_detail": {
+          "dependency_name": "DirectX End-User Runtime",
+          "download_url": "https://www.microsoft.com/en-us/download/details.aspx?id=35",
+          "install_args": "/Q"
+        },
+        "fix_type": "install-dependency",
+        "symptom": "Crashes on startup with a DirectX-related error"
+      },
+      {
+        "fix_detail": {
+          "alternative_id": "7zip-465"
+        },
+        "fix_type": "use-alternative",
+        "symptom": "Installer won't run \u2014 a newer, unsupported VLC is already installed on this XP machine"
+      }
+    ],
+    "last_verified": "2026-07-24",
+    "legal_basis": "open-source",
+    "license_note": "VLC is GPL-licensed open-source software. 2.2.8 is the last XP-compatible release and is still hosted directly on VideoLAN's official download server (get.videolan.org), not a third-party mirror.\n",
+    "name": "VLC Media Player 2.2.8",
+    "os_support": [
+      "winxp",
+      "win7"
+    ],
+    "publisher": "VideoLAN"
+  }
+}

@@ -1,0 +1,29 @@
+name: Validate catalog
+
+on:
+  pull_request:
+    paths:
+      - "data/software/**"
+      - "schema/**"
+      - "scripts/**"
+      - "README.md"
+      - "windows/xp-legacy/catalog.json"
+      - "windows/xp-legacy/catalog.dat"
+  push:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Schema-validate catalog entries
+        run: python scripts/validate.py
+      - name: Check README catalog table is up to date
+        run: python scripts/build_readme.py --check
+      - name: Check generated XP catalog files are up to date
+        run: python scripts/build_xp_catalog.py --check

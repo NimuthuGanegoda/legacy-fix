@@ -1,0 +1,133 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/legacy-fix/schema/entry.schema.json",
+  "title": "Legacy Software/Driver Catalog Entry",
+  "type": "object",
+  "required": [
+    "id",
+    "name",
+    "publisher",
+    "description",
+    "category",
+    "os_support",
+    "legal_basis",
+    "homepage_url",
+    "download_url",
+    "license_note",
+    "last_verified"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+([.-][a-z0-9]+)*$",
+      "description": "Matches the filename (without .yaml), used as alternative_id target and XP catalog key."
+    },
+    "name": { "type": "string", "minLength": 1 },
+    "publisher": { "type": "string", "minLength": 1 },
+    "description": { "type": "string", "minLength": 1 },
+    "category": { "type": "string", "enum": ["software", "driver"] },
+    "os_support": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "enum": ["winxp", "winxp64", "win7", "win7-64"] }
+    },
+    "legal_basis": {
+      "type": "string",
+      "enum": [
+        "official-legacy-page",
+        "freeware",
+        "open-source",
+        "internet-archive",
+        "vendor-discontinued-free-release"
+      ]
+    },
+    "homepage_url": { "type": "string", "format": "uri" },
+    "download_url": { "type": "string", "format": "uri" },
+    "checksum_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "license_note": {
+      "type": "string",
+      "minLength": 10,
+      "description": "Free-text justification for legal_basis — reviewed on every PR."
+    },
+    "last_verified": { "type": "string", "format": "date" },
+    "known_issues": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/knownIssue" }
+    }
+  },
+  "definitions": {
+    "knownIssue": {
+      "type": "object",
+      "required": ["symptom", "fix_type", "fix_detail"],
+      "additionalProperties": false,
+      "properties": {
+        "symptom": { "type": "string", "minLength": 1 },
+        "fix_type": {
+          "type": "string",
+          "enum": [
+            "install-dependency",
+            "set-compat-flag",
+            "reinstall-driver",
+            "refetch-installer",
+            "use-alternative"
+          ]
+        },
+        "fix_detail": {
+          "oneOf": [
+            { "$ref": "#/definitions/installDependency" },
+            { "$ref": "#/definitions/setCompatFlag" },
+            { "$ref": "#/definitions/reinstallDriver" },
+            { "$ref": "#/definitions/refetchInstaller" },
+            { "$ref": "#/definitions/useAlternative" }
+          ]
+        }
+      }
+    },
+    "installDependency": {
+      "type": "object",
+      "required": ["dependency_name", "download_url", "install_args"],
+      "additionalProperties": false,
+      "properties": {
+        "dependency_name": { "type": "string" },
+        "download_url": { "type": "string", "format": "uri" },
+        "install_args": { "type": "string" }
+      }
+    },
+    "setCompatFlag": {
+      "type": "object",
+      "required": ["layer_value"],
+      "additionalProperties": false,
+      "properties": {
+        "layer_value": {
+          "type": "string",
+          "description": "Value(s) to write under AppCompatFlags\\Layers, e.g. 'WINXPSP3 RUNASADMIN'."
+        }
+      }
+    },
+    "reinstallDriver": {
+      "type": "object",
+      "required": ["notes"],
+      "additionalProperties": false,
+      "properties": {
+        "notes": { "type": "string" },
+        "test_signing_required": { "type": "boolean" }
+      }
+    },
+    "refetchInstaller": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "verify_checksum": { "type": "boolean" }
+      }
+    },
+    "useAlternative": {
+      "type": "object",
+      "required": ["alternative_id"],
+      "additionalProperties": false,
+      "properties": {
+        "alternative_id": { "type": "string" }
+      }
+    }
+  }
+}

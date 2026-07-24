@@ -1,0 +1,32 @@
+id: realtek-hda-legacy
+name: Realtek High Definition Audio Driver (legacy XP/Win7 build)
+publisher: Realtek Semiconductor Corp.
+description: >
+  Vendor-published legacy audio driver package for boards that shipped with
+  Windows XP/7-era Realtek HD Audio codecs.
+category: driver
+os_support: [winxp, win7]
+legal_basis: vendor-discontinued-free-release
+homepage_url: https://www.realtek.com/en/component/zoo/category/pc-audio-codecs-high-definition-audio-codecs-software
+download_url: https://www.realtek.com/en/component/zoo/category/pc-audio-codecs-high-definition-audio-codecs-software
+license_note: >
+  Realtek publishes these legacy driver packages directly and free of charge
+  on its own component/software download pages for out-of-support codec
+  generations.
+last_verified: "2026-07-24"
+known_issues:
+  - symptom: "Driver install fails with a signature/signing error"
+    fix_type: reinstall-driver
+    fix_detail:
+      notes: >
+        Vendor-signed driver whose signing certificate has since expired.
+        Microsoft's documented workaround for legacy, vendor-signed drivers
+        is to temporarily enable Windows test-signing/driver-signature
+        enforcement override, install, then re-enable enforcement. This does
+        not disable enforcement permanently and only applies to a driver
+        that was legitimately signed by its original vendor.
+      test_signing_required: true
+  - symptom: "No sound output devices found after driver install"
+    fix_type: refetch-installer
+    fix_detail:
+      verify_checksum: false

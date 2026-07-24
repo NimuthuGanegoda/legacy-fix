@@ -1,0 +1,27 @@
+id: vlc-2.2.8
+name: VLC Media Player 2.2.8
+publisher: VideoLAN
+description: >
+  Last VLC release series that supports Windows XP; official installers
+  remain published on VideoLAN's own download server.
+category: software
+os_support: [winxp, win7]
+legal_basis: open-source
+homepage_url: https://www.videolan.org/vlc/
+download_url: https://get.videolan.org/vlc/2.2.8/win32/vlc-2.2.8-win32.exe
+license_note: >
+  VLC is GPL-licensed open-source software. 2.2.8 is the last XP-compatible
+  release and is still hosted directly on VideoLAN's official download
+  server (get.videolan.org), not a third-party mirror.
+last_verified: "2026-07-24"
+known_issues:
+  - symptom: "Crashes on startup with a DirectX-related error"
+    fix_type: install-dependency
+    fix_detail:
+      dependency_name: "DirectX End-User Runtime"
+      download_url: "https://www.microsoft.com/en-us/download/details.aspx?id=35"
+      install_args: "/Q"
+  - symptom: "Installer won't run — a newer, unsupported VLC is already installed on this XP machine"
+    fix_type: use-alternative
+    fix_detail:
+      alternative_id: 7zip-465

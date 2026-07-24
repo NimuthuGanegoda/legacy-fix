@@ -1,0 +1,27 @@
+id: 7zip-465
+name: 7-Zip 4.65
+publisher: Igor Pavlov
+description: >
+  Last 7-Zip build with an official installer still linked from the project's
+  own download-history page; commonly used on Windows XP-era machines.
+category: software
+os_support: [winxp, win7]
+legal_basis: open-source
+homepage_url: https://www.7-zip.org/
+download_url: https://www.7-zip.org/a/7z465.exe
+license_note: >
+  7-Zip is GNU LGPL-licensed open-source software. Old builds remain linked
+  from the official 7-zip.org download-history page, so this is a direct
+  official download, not a mirror.
+last_verified: "2026-07-24"
+known_issues:
+  - symptom: "Installer or program reports a missing MSVCR100.dll error"
+    fix_type: install-dependency
+    fix_detail:
+      dependency_name: "Microsoft Visual C++ 2010 Redistributable (x86)"
+      download_url: "https://www.microsoft.com/en-us/download/details.aspx?id=5555"
+      install_args: "/q /norestart"
+  - symptom: "Right-click context menu entries missing after install on Windows XP"
+    fix_type: set-compat-flag
+    fix_detail:
+      layer_value: "WINXPSP3"
